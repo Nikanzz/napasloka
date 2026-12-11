@@ -1,0 +1,171 @@
+{
+  "eval_window": {
+    "start": "2026-10-27",
+    "end": "2026-11-30"
+  },
+  "experiment_retrain_counts": {
+    "NON_RETRAIN_REQUIRED": 81,
+    "RETRAIN_REQUIRED": 39
+  },
+  "final_beats_exp_mae_count": 54,
+  "experiment_summary": [
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_1",
+      "algorithm": "lightgbm",
+      "baseline_mae": 90.2044,
+      "oot_mae": 105.9126,
+      "baseline_rmse": 132.1,
+      "oot_rmse": 148.3463,
+      "baseline_mape": 7.1549,
+      "oot_mape": 6.1675,
+      "baseline_r2": 0.979,
+      "oot_r2": 0.9804
+    },
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_1",
+      "algorithm": "xgboost",
+      "baseline_mae": 92.3671,
+      "oot_mae": 109.3785,
+      "baseline_rmse": 135.4251,
+      "oot_rmse": 155.6338,
+      "baseline_mape": 7.3705,
+      "oot_mape": 6.3208,
+      "baseline_r2": 0.978,
+      "oot_r2": 0.9784
+    },
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_2",
+      "algorithm": "lightgbm",
+      "baseline_mae": 90.377,
+      "oot_mae": 110.2191,
+      "baseline_rmse": 135.0207,
+      "oot_rmse": 157.1626,
+      "baseline_mape": 7.2472,
+      "oot_mape": 6.5425,
+      "baseline_r2": 0.9781,
+      "oot_r2": 0.978
+    },
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_2",
+      "algorithm": "xgboost",
+      "baseline_mae": 94.0588,
+      "oot_mae": 114.1255,
+      "baseline_rmse": 140.7551,
+      "oot_rmse": 164.0237,
+      "baseline_mape": 7.5641,
+      "oot_mape": 6.7507,
+      "baseline_r2": 0.9761,
+      "oot_r2": 0.976
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_1",
+      "algorithm": "lightgbm",
+      "baseline_mae": 1.5703,
+      "oot_mae": 1.642,
+      "baseline_rmse": 2.2477,
+      "oot_rmse": 2.2251,
+      "baseline_mape": 0.3311,
+      "oot_mape": 0.3445,
+      "baseline_r2": 0.9816,
+      "oot_r2": 0.9796
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_1",
+      "algorithm": "xgboost",
+      "baseline_mae": 1.6132,
+      "oot_mae": 1.6879,
+      "baseline_rmse": 2.3183,
+      "oot_rmse": 2.3029,
+      "baseline_mape": 0.3399,
+      "oot_mape": 0.354,
+      "baseline_r2": 0.9804,
+      "oot_r2": 0.9781
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_2",
+      "algorithm": "lightgbm",
+      "baseline_mae": 1.5706,
+      "oot_mae": 1.7392,
+      "baseline_rmse": 2.2517,
+      "oot_rmse": 2.3739,
+      "baseline_mape": 0.3309,
+      "oot_mape": 0.3646,
+      "baseline_r2": 0.9815,
+      "oot_r2": 0.9767
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_2",
+      "algorithm": "xgboost",
+      "baseline_mae": 1.6398,
+      "oot_mae": 1.8136,
+      "baseline_rmse": 2.3742,
+      "oot_rmse": 2.4793,
+      "baseline_mape": 0.3452,
+      "oot_mape": 0.38,
+      "baseline_r2": 0.9794,
+      "oot_r2": 0.9747
+    }
+  ],
+  "final_summary": [
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_1",
+      "algorithm": "lightgbm",
+      "exp_oot_mae": 105.9126,
+      "final_oot_mae": 105.0633,
+      "exp_oot_rmse": 148.3463,
+      "final_oot_rmse": 150.0728,
+      "exp_oot_mape": 6.1675,
+      "final_oot_mape": 6.0689,
+      "exp_oot_r2": 0.9804,
+      "final_oot_r2": 0.98
+    },
+    {
+      "pollutant": "CO",
+      "scenario": "scenario_2",
+      "algorithm": "lightgbm",
+      "exp_oot_mae": 110.2191,
+      "final_oot_mae": 106.5503,
+      "exp_oot_rmse": 157.1626,
+      "final_oot_rmse": 153.1303,
+      "exp_oot_mape": 6.5425,
+      "final_oot_mape": 6.3581,
+      "exp_oot_r2": 0.978,
+      "final_oot_r2": 0.979
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_1",
+      "algorithm": "lightgbm",
+      "exp_oot_mae": 1.642,
+      "final_oot_mae": 1.6009,
+      "exp_oot_rmse": 2.2251,
+      "final_oot_rmse": 2.1774,
+      "exp_oot_mape": 0.3445,
+      "final_oot_mape": 0.3359,
+      "exp_oot_r2": 0.9796,
+      "final_oot_r2": 0.9804
+    },
+    {
+      "pollutant": "CO2",
+      "scenario": "scenario_2",
+      "algorithm": "lightgbm",
+      "exp_oot_mae": 1.7392,
+      "final_oot_mae": 1.6498,
+      "exp_oot_rmse": 2.3739,
+      "final_oot_rmse": 2.2515,
+      "exp_oot_mape": 0.3646,
+      "final_oot_mape": 0.3461,
+      "exp_oot_r2": 0.9767,
+      "final_oot_r2": 0.9789
+    }
+  ]
+}
