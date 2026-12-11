@@ -330,9 +330,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       STANDARD_NAME: "Rujukan: PP No. 22 Tahun 2021 (Baku Mutu 1 Jam: 10.000 µg/m³)",
     },
     CO2: {
-      Q1: 449,
-      Q3: 472,
-      STANDARD_NAME: "Rujukan: Data Historis Jabodetabek (Q1 = 449 ppm, Q3 = 472 ppm)",
+      IDEAL_MIN: 450,
+      IDEAL_MAX: 550,
+      SAFE_LIMIT: 600,
+      STANDARD_NAME: "Rujukan: Soares et al., Atmosphere 2022 (Ideal: 450–550 ppm; Batas Aman: 600 ppm)",
     },
   });
 
@@ -371,18 +372,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       catStandard = STATUS_CONFIG.CO2.STANDARD_NAME;
       showDisclaimer = true;
 
-      if (val <= STATUS_CONFIG.CO2.Q1) {
-        catLabel = "Rendah Relatif";
+      if (val <= STATUS_CONFIG.CO2.IDEAL_MIN) {
+        catLabel = "Jauh di Bawah Batas Aman";
         catColor = "#10b981";
-        catDesc = "Kadar tergolong rendah dan lebih bersih dibandingkan kondisi udara pada umumnya di Jabodetabek.";
-      } else if (val <= STATUS_CONFIG.CO2.Q3) {
-        catLabel = "Tipikal Relatif";
+        catDesc = "Konsentrasi berada jauh di bawah batas aman udara luar (600 ppm) serta di bawah batas bawah rentang ideal perkotaan (450 ppm).";
+      } else if (val <= STATUS_CONFIG.CO2.IDEAL_MAX) {
+        catLabel = "Ideal Perkotaan";
         catColor = "#3b82f6";
-        catDesc = "Kadar berada pada rentang wajar dan merupakan kondisi yang lazim terjadi di Jabodetabek.";
+        catDesc = "Konsentrasi berada dalam rentang ideal CO₂ udara luar perkotaan (450–550 ppm) dan masih aman di bawah batas 600 ppm (Soares et al., 2022).";
+      } else if (val <= STATUS_CONFIG.CO2.SAFE_LIMIT) {
+        catLabel = "Mendekati Batas Aman";
+        catColor = "#f59e0b";
+        catDesc = "Konsentrasi telah melampaui rentang ideal perkotaan (550 ppm) dan mendekati ambang batas aman udara luar (600 ppm).";
       } else {
-        catLabel = "Tinggi Relatif";
+        catLabel = "Melebihi Batas Aman";
         catColor = "#ef4444";
-        catDesc = "Kadar tergolong lebih pekat dan tinggi dibandingkan kondisi udara pada umumnya di Jabodetabek.";
+        catDesc = "Konsentrasi telah melampaui ambang batas aman CO₂ udara luar sebesar 600 ppm menurut Soares et al. (2022).";
       }
     }
 
@@ -468,8 +473,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         fillPct = Math.min(100, Math.max(5, (res.predicted_value / STATUS_CONFIG.CO.LIMIT_THRESHOLD) * 100));
         if (meterLabels) meterLabels.innerHTML = "<span>Memenuhi (&le; 5k)</span><span>Mendekati (5k-10k)</span><span>Melebihi (> 10k µg/m³)</span>";
       } else {
-        fillPct = Math.min(100, Math.max(5, ((res.predicted_value - 420) / (520 - 420)) * 100));
-        if (meterLabels) meterLabels.innerHTML = "<span>Rendah (&le; 449)</span><span>Tipikal (449-472)</span><span>Tinggi (> 472 ppm)</span>";
+        fillPct = Math.min(100, Math.max(5, ((res.predicted_value - 400) / (650 - 400)) * 100));
+        if (meterLabels) meterLabels.innerHTML = "<span>&le; 450</span><span>Ideal (450-550)</span><span>Mendekati (550-600)</span><span>> 600 ppm</span>";
       }
       meterFill.style.width = `${fillPct.toFixed(1)}%`;
       meterFill.style.backgroundColor = catColor;
