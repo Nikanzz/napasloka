@@ -67,18 +67,21 @@ def get_feature_display_info(feature_name, pollutant_unit):
     return labels_map.get(feature_name, (feature_name, pollutant_unit))
 
 
-# Threshold constants for prediction status evaluation
-# CO thresholds based on PP No. 22/2021 (1-Hour National Ambient Standard: 10,000 µg/m³)
-CO_THRESHOLD_HALF = 5000.0  # 50% threshold for visual categorization
-CO_THRESHOLD_LIMIT = 10000.0  # 1-hour national ambient standard
+# Threshold constants for prediction status evaluation.
+# CO thresholds follow PP RI No. 22/2021 (1-hour national ambient standard: 10,000 ug/m3).
+CO_THRESHOLD_HALF = 5000.0
+CO_THRESHOLD_LIMIT = 10000.0
 
-# CO2 empirical quartile cutoffs derived from 262,980 Jabodetabek observations
-CO2_QUARTILE_1 = 449.0  # Q1 (lower 25%)
-CO2_QUARTILE_3 = 472.0  # Q3 (upper 25%)
+# Outdoor ambient CO2 thresholds follow Soares et al. (Atmosphere, 2022; DOI: 10.3390/atmos13020358):
+# 450-550 ppm for the ideal urban outdoor range and 600 ppm as the upper safe threshold.
+CO2_IDEAL_MIN = 450.0
+CO2_IDEAL_MAX = 550.0
+CO2_SAFE_LIMIT = 600.0
+CO2_STANDARD_REF = "Soares et al., Atmosphere 2022 (Ideal: 450–550 ppm; Batas Aman: 600 ppm)"
 
 
 def evaluate_prediction_status(pollutant: str, value: float) -> PredictionStatus:
-    """Evaluate concentration status using PP No. 22/2021 for CO and empirical quartiles for CO2."""
+    """Evaluate concentration status using PP No. 22/2021 for CO and Soares et al. (2022) for CO2."""
     if pollutant.lower() == "co":
         if value <= CO_THRESHOLD_HALF:
             return PredictionStatus(
@@ -108,32 +111,40 @@ def evaluate_prediction_status(pollutant: str, value: float) -> PredictionStatus
                 is_official_standard=True,
             )
     else:
-        # CO2 empirical quartile evaluation (Q1 = 449 ppm, Q3 = 472 ppm based on 262,980 Jabodetabek observations)
-        if value <= CO2_QUARTILE_1:
+        if value <= CO2_IDEAL_MIN:
             return PredictionStatus(
                 status_level="aman",
-                category_label="Rendah Relatif",
+                category_label="Jauh di Bawah Batas Aman",
                 color="#10b981",
-                standard_name="Data Historis Jabodetabek (Q1 = 449 ppm, Q3 = 472 ppm)",
-                description="Kadar tergolong rendah dan lebih bersih dibandingkan kondisi udara pada umumnya di Jabodetabek.",
+                standard_name=CO2_STANDARD_REF,
+                description="Konsentrasi berada jauh di bawah batas aman udara luar (600 ppm) serta di bawah batas bawah rentang ideal perkotaan (450 ppm).",
                 is_official_standard=False,
             )
-        elif value <= CO2_QUARTILE_3:
+        elif value <= CO2_IDEAL_MAX:
+            return PredictionStatus(
+                status_level="ideal",
+                category_label="Ideal Perkotaan",
+                color="#3b82f6",
+                standard_name=CO2_STANDARD_REF,
+                description="Konsentrasi berada dalam rentang ideal CO₂ udara luar perkotaan (450–550 ppm) dan masih aman di bawah batas 600 ppm (Soares et al., 2022).",
+                is_official_standard=False,
+            )
+        elif value <= CO2_SAFE_LIMIT:
             return PredictionStatus(
                 status_level="perhatian",
-                category_label="Tipikal Relatif",
-                color="#3b82f6",
-                standard_name="Data Historis Jabodetabek (Q1 = 449 ppm, Q3 = 472 ppm)",
-                description="Kadar berada pada rentang wajar dan merupakan kondisi yang lazim terjadi di Jabodetabek.",
+                category_label="Mendekati Batas Aman",
+                color="#f59e0b",
+                standard_name=CO2_STANDARD_REF,
+                description="Konsentrasi telah melampaui rentang ideal perkotaan (550 ppm) dan mendekati ambang batas aman udara luar (600 ppm).",
                 is_official_standard=False,
             )
         else:
             return PredictionStatus(
                 status_level="waspada",
-                category_label="Tinggi Relatif",
+                category_label="Melebihi Batas Aman",
                 color="#ef4444",
-                standard_name="Data Historis Jabodetabek (Q1 = 449 ppm, Q3 = 472 ppm)",
-                description="Kadar tergolong lebih pekat dan tinggi dibandingkan kondisi udara pada umumnya di Jabodetabek.",
+                standard_name=CO2_STANDARD_REF,
+                description="Konsentrasi telah melampaui ambang batas aman CO₂ udara luar sebesar 600 ppm menurut Soares et al. (2022).",
                 is_official_standard=False,
             )
 
